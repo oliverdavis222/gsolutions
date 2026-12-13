@@ -2,7 +2,8 @@
 // and remains visible until WebGL has successfully drawn a frame.
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-const ribbonEntranceMs = 2000;
+const ribbonWaveMs = 2000;
+const ribbonWaveCount = 3;
 document.querySelectorAll('[data-scroll-art]').forEach(mount);
 
 function mount(element) {
@@ -72,7 +73,9 @@ function mount(element) {
     if (ribbon) {
       ribbonScroll ??= progress;
       ribbonScroll += (progress - ribbonScroll) * (1 - Math.exp(-dt / 55));
-      entrance = entranceStartedAt === undefined ? 0 : Math.max(0, Math.min(1, (time - entranceStartedAt) / ribbonEntranceMs));
+      const waves = Math.max(0, time - (entranceStartedAt ?? time)) / ribbonWaveMs;
+      // The two ends of a wave share the same resting pose and zero velocity.
+      entrance = waves < ribbonWaveCount ? waves % 1 : 1;
       view.draw(ribbonScroll, x, y, entrance, hover);
       // Give shader compilation its own time before starting the motion clock.
       entranceStartedAt ??= performance.now();

@@ -82,7 +82,7 @@
   column-gap: clamp(24px,5vw,84px);
   align-items: center;
   padding: clamp(30px,4vw,70px);
-  background: #edf0f1;
+  background: #eeeff1;
   border-radius: clamp(18px,2vw,32px);
 }
 .story__chapter + .story__chapter { margin-top: 18px; }
@@ -111,7 +111,7 @@
   isolation: isolate;
   padding: clamp(28px,4.2vw,76px) clamp(28px,4.2vw,76px) clamp(18px,2.2vw,40px);
   border-radius: clamp(18px,2vw,32px);
-  background: linear-gradient(118deg,#f1f2f2 8%,#e8edef 68%,#dee5e9);
+  background: linear-gradient(118deg,#f3f3f3 8%,#eeeff1 68%,#e1e2e2);
 }
 .story__surface::before { pointer-events: none; }
 [data-interactive] .story__surface::before {

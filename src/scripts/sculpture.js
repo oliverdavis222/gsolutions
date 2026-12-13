@@ -1,9 +1,8 @@
 import {
-  ACESFilmicToneMapping, Color, DirectionalLight, DynamicDrawUsage, InstancedMesh,
-  LatheGeometry, MathUtils, MeshStandardMaterial, Object3D, OrthographicCamera,
-  PMREMGenerator, Scene, Vector2, WebGLRenderer,
+  DirectionalLight, DynamicDrawUsage, InstancedMesh, LatheGeometry, MathUtils,
+  Object3D, OrthographicCamera, Scene, Vector2, WebGLRenderer,
 } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createBrushedSilver, createSilverStudio } from './brushed-silver.js';
 
 // One piece of tooling cuts every leaf. Small bevels catch the studio lights
 // as the same set of titanium leaves moves between three arrangements.
@@ -21,44 +20,32 @@ function makeLeaf() {
     position.setXYZ(i, x * radius * 1.16, position.getY(i) * .5 + .06 * Math.sin(2 * angle), z * radius);
   }
   geometry.computeVertexNormals();
+  geometry.computeTangents();
   return geometry;
 }
 
 export function createSculpture(canvas) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setClearColor(0, 0);
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
   const scene = new Scene();
   const camera = new OrthographicCamera(-2, 2, 2, -2, .1, 30);
   camera.position.z = 8;
-  const studio = new RoomEnvironment();
-  const generator = new PMREMGenerator(renderer);
-  const environment = generator.fromScene(studio, .025);
-  scene.environment = environment.texture;
-  scene.environmentRotation.y = 1.35;
-  studio.dispose();
-  generator.dispose();
+  const environment = createSilverStudio(renderer, scene);
 
-  const key = new DirectionalLight(0xfff9ed, 2.4);
+  const key = new DirectionalLight(0xfff9ee, 1.65);
   key.position.set(-3, 5, 4);
   scene.add(key);
-  const rim = new DirectionalLight(0xcad9f0, 1.7);
+  const rim = new DirectionalLight(0xdde9ff, .9);
   rim.position.set(3, 2, -1);
   scene.add(rim);
   const geometry = makeLeaf();
-  const material = new MeshStandardMaterial({ color: 0x929da8, metalness: .95, roughness: .205, envMapIntensity: 1.25 });
+  const material = createBrushedSilver(.0009);
   const count = 33;
   const leaves = new InstancedMesh(geometry, material, count);
   leaves.instanceMatrix.setUsage(DynamicDrawUsage);
   leaves.frustumCulled = false;
   scene.add(leaves);
   const leaf = new Object3D();
-  const silver = new Color(0xf5f5f3), graphite = new Color(0x9cabb9);
-  const finish = new Color();
-  for (let i = 0; i < count; i++) {
-    leaves.setColorAt(i, finish.copy(silver).lerp(graphite, .24 + .18 * Math.cos(i * .7)));
-  }
 
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
@@ -109,7 +96,7 @@ export function createSculpture(canvas) {
   return {
     draw, resize,
     dispose() {
-      leaves.dispose(); geometry.dispose(); material.dispose();
+      leaves.dispose(); geometry.dispose(); material.roughnessMap.dispose(); material.dispose();
       environment.dispose(); renderer.dispose();
     },
   };
