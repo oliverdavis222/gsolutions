@@ -1,0 +1,51 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { site, addressLines } from '../site.config.mjs';
+
+const { legal } = site;
+const domain = new URL(site.url).hostname.replace(/^www\./, '');
+const updated = 'December 10, 2026';
+const toc = [
+  { id: 'operator', label: 'Website operator' },
+  { id: 'terms', label: 'Terms of use' },
+  { id: 'ip', label: 'Intellectual property' },
+  { id: 'trademarks', label: 'Third-party trademarks' },
+  { id: 'disclaimer', label: 'Disclaimer' },
+  { id: 'law', label: 'Governing law' },
+];
+---
+<Prose
+  title="Legal Notice"
+  eyebrow="Legal"
+  heading="Legal <em>notice</em>"
+  lead={`Company information and the terms that apply to your use of ${domain}. Last updated ${updated}.`}
+  description={`Legal notice and website terms of use for ${site.name}.`}
+  toc={toc}
+>
+  <h2 id="operator">Website operator</h2>
+  <p>This website is owned and operated by:</p>
+  <p>
+    <strong>{legal.entityName}</strong>{legal.entityType && <>, {legal.entityType}</>}<br />
+    {legal.jurisdiction && <>Registered in {legal.jurisdiction}<br /></>}
+    {legal.registrationNumber && <>{legal.registrationLabel}: {legal.registrationNumber}<br /></>}
+    {legal.taxNumber && <>{legal.taxLabel}: {legal.taxNumber}<br /></>}
+    {addressLines().join(', ')}<br />
+    Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+  <p>{site.name} is the trading name used by {legal.entityName}.</p>
+
+  <h2 id="terms">Terms of use</h2>
+  <p>By using {domain} you agree to these terms. If you do not agree, please do not use the website. The content of this website is provided for general information about our services. It does not constitute professional advice for your specific situation, and it does not create a client relationship. Engagements are governed only by a separate written agreement.</p>
+
+  <h2 id="ip">Intellectual property</h2>
+  <p>Unless stated otherwise, the content, design, text and graphics on this website are owned by {legal.entityName} and are protected by copyright and other laws. You may view and print pages for your own reference. You may not reproduce, distribute or modify them for commercial purposes without our written permission.</p>
+
+  <h2 id="trademarks">Third-party trademarks</h2>
+  <p>Names of third-party platforms and products mentioned on this website, such as Google, Meta, LinkedIn, TikTok, Microsoft, Amazon, HubSpot, Salesforce and others, are trademarks of their respective owners. They are mentioned only to describe the platforms we work with. Their mention does not imply any partnership, sponsorship or endorsement.</p>
+
+  <h2 id="disclaimer">Disclaimer and limitation of liability</h2>
+  <p>We aim to keep the information on this website accurate and current, but we provide it “as is”, without warranties of any kind. To the fullest extent permitted by law, {legal.entityName} is not liable for any loss or damage arising from your use of, or reliance on, this website. Links to third-party websites are provided for convenience; we are not responsible for their content or practices.</p>
+
+  <h2 id="law">Governing law</h2>
+  <p>These terms are governed by the laws of the State of California, United States, without regard to its conflict-of-law rules. Questions about these terms can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Prose>

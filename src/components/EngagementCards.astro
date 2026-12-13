@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { engagements } from '../data/content.mjs';
+---
+<div class="cards-3">
+  {engagements.map((e, i) => (
+    <article class={`card ${e.featured ? 'card--dark' : ''}`} data-reveal style={`--d:${i * 100}`}>
+      <span class="card__tag">{e.tagline}</span>
+      <h3 class="h3-serif">{e.name}</h3>
+      <p class="card__text">{e.text}</p>
+      <ul class="card__list" role="list">
+        {e.includes.map((x) => (<li><Icon name="check" />{x}</li>))}
+      </ul>
+      <div class="card__meta"><b>Best for</b>{e.bestFor}</div>
+      <div class="card__foot"><span>{e.term}</span><a class="link-arrow" href="/contact/">Discuss <Icon name="arrow" /></a></div>
+    </article>
+  ))}
+</div>

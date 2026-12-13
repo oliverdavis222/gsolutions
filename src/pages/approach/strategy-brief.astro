@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../site.config.mjs';
+import '../../styles/brief.css';
+
+const channels = [
+  { name: 'Paid search', spend: 24000, accepted: 12 },
+  { name: 'Paid social', spend: 18000, accepted: 6 },
+  { name: 'Partner campaigns', spend: 12000, accepted: 8 },
+];
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const maxCost = Math.max(...channels.map(c => c.spend / c.accepted));
+---
+<Base title="Sample strategy brief" description="An illustrative G Solutions strategy brief on how to allocate a quarterly marketing budget. Read the analysis, recommendation and review criteria." headerTone="dark">
+  <article class="brief">
+    <header class="brief-cover tone-dark" data-tone="dark">
+      <div class="container">
+        <div class="brief-tools">
+          <nav aria-label="Breadcrumb"><a href="/approach/">Approach</a><span aria-hidden="true">/</span><span aria-current="page">Sample strategy brief</span></nav>
+          <button type="button" id="brief-print" hidden>Print brief</button>
+        </div>
+        <div class="brief-spread">
+          <div class="brief-heading">
+            <h1>Where should the next <em>marketing dollar</em> go?</h1>
+            <p>A B2B marketing team has a fixed quarterly budget. Sales wants more qualified opportunities. Which channel should receive the next round of spend?</p>
+          </div>
+          <figure class="exhibit">
+            <figcaption>Cost per accepted opportunity</figcaption>
+            <p class="exhibit-note">One quarter · Illustrative figures in USD</p>
+            <ul role="list">
+              {channels.map(c => <li>
+                <div class="exhibit-line"><span>{c.name}</span><strong>{currency.format(c.spend / c.accepted)}</strong></div>
+                <div class="exhibit-track" aria-hidden="true"><span style={`width:${100 * c.spend / c.accepted / maxCost}%`}></span></div>
+                <p>{currency.format(c.spend)} spent · {c.accepted} accepted by sales</p>
+              </li>)}
+            </ul>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <div class="brief-body" data-tone="light">
+      <div class="container brief-reading">
+        <section class="brief-decision">
+          <h2 class="brief-label">The recommendation</h2>
+          <p class="brief-thesis">Move $3,000 from paid social into a partner campaign for one quarter.</p>
+          <p>Partners produced eight accepted opportunities at half the unit cost of paid social. That makes the channel worth a limited test. Eight opportunities are too few to justify a permanent shift.</p>
+        </section>
+        <section class="brief-review">
+          <h2 class="brief-label">How to review the decision</h2>
+          <dl>
+            <div><dt>Before the test</dt><dd>Keep the total budget at $54,000. Confirm the partner has capacity and agree with sales on what qualifies as an accepted opportunity.</dd></div>
+            <div><dt>At the review</dt><dd>Give each enquiry 60 days to reach sales acceptance. Count each opportunity once, against its originating channel.</dd></div>
+            <div><dt>Before expanding</dt><dd>Compare cost per accepted opportunity and progression to proposal. Increase the allocation only if both measures support it.</dd></div>
+          </dl>
+        </section>
+        <div class="brief-end">
+          <p>{site.name} · Illustrative strategy brief</p>
+          <a class="link-arrow" href="/contact/?service=marketing-strategy">Discuss your marketing strategy <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <script is:inline>
+    const printButton = document.getElementById('brief-print');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</Base>

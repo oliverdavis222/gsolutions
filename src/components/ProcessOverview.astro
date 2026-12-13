@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { process } from '../data/content.mjs';
+---
+<section class="section method tone-dark" id="process" data-tone="dark" aria-labelledby="method-title">
+  <div class="container method__inner">
+    <div class="method__intro method__sticky">
+      <h2 class="editorial-title" id="method-title">How we <em>work.</em></h2>
+      <p>We agree on the business goal first. Each phase gives you something concrete to review before the next decision.</p>
+      <div class="method__art scroll-art" data-scroll-art="process" aria-hidden="true">
+        <img src="/images/studies/process.webp" alt="" width="1100" height="570" loading="lazy" />
+        <canvas></canvas>
+      </div>
+      <a class="plain-link" href="/approach/#phases">See the full approach <Icon name="arrow-up-right" /></a>
+    </div>
+    <ol class="method-list" role="list">
+      {process.map(p => <li>
+        <span class="method-list__number" aria-hidden="true">{p.n}</span>
+        <div>
+          <h3><a href={`/approach/#phase-${p.n}`}>{p.title} <Icon name="arrow-up-right" /></a></h3>
+          <p>{p.overview}</p>
+          <dl class="method-list__output"><dt>Deliverable</dt><dd>{p.receive}</dd></dl>
+        </div>
+      </li>)}
+    </ol>
+  </div>
+</section>

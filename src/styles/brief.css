@@ -1,0 +1,63 @@
+.brief-cover { padding-block: calc(var(--header-h) + clamp(22px,3vw,42px)) clamp(44px,5.7vw,88px); background: #202d36; }
+.brief-tools, .brief-tools nav, .brief-end { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brief-tools { justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid #66717a; font-size: .84rem; }
+.brief-tools nav { gap: 12px; }
+.brief-tools nav a { color: #c0cbd2; }
+.brief-tools a:hover, .brief-tools button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brief-tools button { min-height: 36px; padding-inline: 4px; }
+.brief-spread { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(38px,8vw,140px); align-items: center; padding-top: clamp(35px,5.2vw,84px); }
+.brief-heading h1 { font-size: clamp(3rem,5.35vw,6.25rem); line-height: 1.02; letter-spacing: -.054em; font-weight: 485; text-wrap: balance; }
+.brief-heading em { font-family: var(--serif); font-weight: 400; color: #d1dce4; }
+.brief-heading p { margin-top: 22px; line-height: 1.6; max-width: 47ch; color: #d2dbe0; }
+.exhibit { background: #f8f7f3; color: #26333c; padding: clamp(22px,2.75vw,46px); border-radius: 3px; }
+.exhibit figcaption { font-family: var(--serif); font-size: clamp(1.65rem,2.1vw,2.35rem); line-height: 1.12; text-wrap: balance; }
+.exhibit-note, .exhibit li p { font-size: .84rem; color: #525e63; }
+.exhibit-note { margin-top: 6px; }
+.exhibit ul { margin-top: 22px; display: grid; gap: 17px; }
+.exhibit-line { display: flex; justify-content: space-between; gap: 8px; font-weight: 540; line-height: 1.3; }
+.exhibit-line strong { font-weight: 570; font-variant-numeric: tabular-nums; }
+.exhibit-track { margin-block: 7px 4px; height: 6px; background: #dce0df; }
+.exhibit-track span { display: block; height: 100%; background: #466476; }
+.brief-body { background: #fcfbf8; }
+.brief-reading { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 clamp(38px,8vw,140px); padding-top: clamp(44px,6vw,96px); }
+.brief-label { font: 560 .76rem/1.4 var(--sans); text-transform: uppercase; letter-spacing: .13em; color: #51636d; margin-bottom: 20px; }
+.brief-thesis { font-family: var(--serif); font-size: clamp(2rem,3.25vw,3.7rem); line-height: 1.07; text-wrap: pretty; letter-spacing: -.022em; }
+.brief-thesis + p { margin-top: 20px; color: var(--muted); max-width: 53ch; }
+.brief-review dl > div { border-top: 1px solid var(--line); padding-block: 13px; display: grid; grid-template-columns: minmax(95px,.6fr) 1.4fr; gap: 16px; }
+.brief-review dt { font-size: .96rem; font-weight: 550; }
+.brief-review dd { font-size: .96rem; color: var(--muted); }
+.brief-end { grid-column: 1/-1; justify-content: space-between; margin-top: clamp(35px,5vw,74px); padding-block: 22px; border-top: 1px solid var(--line-strong); font-size: .9rem; }
+.brief-end p { color: var(--muted); }
+@media (max-width: 760px) {
+  .brief-spread, .brief-reading { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .brief-end { margin-top: 0; }
+  .brief-heading h1 { max-width: 17ch; }
+  .brief-review dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media print {
+  @page { margin: 15mm; }
+  html, body { min-height: 0; background: white; }
+  .site-header, .mobile-menu, .site-footer, .skip-link, .brief-tools button, .brief-end a { display: none; }
+  .brief, .brief-body, .brief-cover { background: white; color: #181a1e; }
+  .brief .container { width: 100%; }
+  .brief-cover { padding: 0; }
+  .brief-tools { padding-bottom: 7pt; }
+  .brief-tools nav::before { content: 'G Solutions'; font-weight: bold; }
+  .brief-tools nav a, .brief-heading em, .brief-heading p { color: #26333c; }
+  .brief-spread { grid-template-columns: 1fr 1fr; gap: 20pt; padding-top: 16pt; }
+  .brief-heading h1 { font-size: 27pt; }
+  .brief-heading p, .brief-thesis + p, .brief-review dd, .brief-review dt { font-size: 10pt; line-height: 1.45; }
+  .brief-heading p, .brief-thesis + p { margin-top: 9pt; }
+  .exhibit { padding: 12pt; border: 1px solid #c5cbcd; break-inside: avoid; }
+  .exhibit figcaption { font-size: 16pt; }
+  .exhibit ul { margin-top: 10pt; gap: 8pt; }
+  .exhibit-line { font-size: 11pt; }
+  .exhibit-track { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .brief-reading { display: block; padding-top: 18pt; }
+  .brief-label { margin-bottom: 7pt; }
+  .brief-thesis { font-size: 22pt; }
+  .brief-thesis + p { max-width: none; }
+  .brief-review { margin-top: 16pt; }
+  .brief-review dl > div { grid-template-columns: 100pt 1fr; gap: 10pt; padding-block: 6pt; break-inside: avoid; }
+  .brief-end { margin-top: 12pt; padding-block: 8pt; }
+}

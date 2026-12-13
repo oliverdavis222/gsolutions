@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site.config.mjs';
+---
+<section class="section invitation" data-tone="light">
+  <div class="container cta-band">
+    <h2 class="display cta-band__title">Tell us about<br />your <em>project.</em></h2>
+    <div class="cta-band__side">
+      <p>Share your goals and timeline. We’ll reply within {site.responseTime}.</p>
+      <a class="btn" href="/contact/">Start a conversation <Icon name="arrow-up-right" /></a>
+    </div>
+  </div>
+</section>

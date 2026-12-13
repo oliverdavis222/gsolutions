@@ -1,0 +1,27 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  art?: 'advisory' | 'marketing' | 'measurement';
+}
+const { eyebrow, title, lead, art } = Astro.props;
+---
+<section class:list={['page-hero', { 'page-hero--art': art }]} data-tone="light">
+  <div class="container page-hero__inner">
+    <div class="page-hero__copy">
+      <p class="eyebrow page-hero__eyebrow"><span class="eyebrow__rule"></span>{eyebrow}</p>
+      <h1 class="h1 page-hero__title" set:html={title} />
+      {(lead || Astro.slots.has('default')) && (
+        <div class="page-hero__foot">
+          {lead && <p class="lead">{lead}</p>}
+          {Astro.slots.has('default') && <div class="btn-row"><slot /></div>}
+        </div>
+      )}
+    </div>
+    {art && <div class="page-hero__study" aria-hidden="true"><div class="scroll-art" data-scroll-art="study" data-pose={{ advisory: 0, marketing: 1, measurement: 2 }[art]}>
+      <img src={`/images/studies/${art}.webp`} width="1080" height="810" alt="" fetchpriority="high" />
+      <canvas></canvas>
+    </div></div>}
+  </div>
+</section>

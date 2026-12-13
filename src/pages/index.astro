@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import StudyImage from '../components/StudyImage.astro';
+import CapabilityStory from '../components/CapabilityStory.astro';
+import ProcessOverview from '../components/ProcessOverview.astro';
+import HomeQuestions from '../components/HomeQuestions.astro';
+import { homeSections } from '../data/navigation.mjs';
+import { commitments, audiences, platforms, engagements } from '../data/content.mjs';
+import '../styles/home.css';
+
+---
+<Base>
+  <section class="opening" aria-labelledby="opening-title" data-tone="light">
+    <div class="container opening__inner">
+      <div class="opening__copy">
+        <p class="kicker"><span></span>Digital marketing &amp; consulting</p>
+        <h1 id="opening-title">Clear strategy.<br />Measured <em>growth.</em></h1>
+        <p class="opening__intro">We help marketing leaders decide where to invest, run campaigns across channels and connect spending to sales.</p>
+        <div class="opening__actions">
+          <a class="btn" href="/services/">Explore services <Icon name="arrow-up-right" /></a>
+          <a class="plain-link" href="/approach/strategy-brief/">Read a sample brief <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="opening__art" aria-hidden="true">
+        <div class="opening__motion scroll-art" data-scroll-art="ribbon"><StudyImage name="fold" sizes="(max-width: 860px) 90vw, 48vw" priority /><canvas></canvas></div>
+      </div>
+    </div>
+    <nav class="opening-index" aria-label="Homepage sections">
+      <div class="container">
+        <span>On this page</span>
+        <div>{homeSections.map(s => <a href={s.href}>{s.label} <Icon name="arrow" /></a>)}</div>
+      </div>
+    </nav>
+  </section>
+
+  <CapabilityStory />
+
+  <ProcessOverview />
+
+  <section class="section partnership" id="engagements" data-tone="light">
+    <div class="container method__inner">
+      <div class="method__intro" id="about">
+        <h2 class="editorial-title">Ways to work <em>together.</em></h2>
+        <p>The team that builds your plan can also run the work. Choose the level of support that fits your business.</p>
+        <a class="plain-link" href="/company/">About G Solutions <Icon name="arrow-up-right" /></a>
+      </div>
+      <div>
+        <div class="engagement-list">
+          {engagements.map(e => <article>
+            <h3>{e.name}</h3>
+            <p>{e.text}</p>
+            <span>{e.term}</span>
+          </article>)}
+        </div>
+        <a class="plain-link" href="/approach/#engagements">Compare what’s included <Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+    <div class="container partnership-notes">
+      <div class="faq">
+        <details id="commitments">
+          <summary>What you can expect<span class="faq__icon" aria-hidden="true"></span></summary>
+          <dl>{commitments.map(c => <div><dt>{c.title}</dt><dd>{c.text}</dd></div>)}</dl>
+        </details>
+        <details id="who">
+          <summary>Who we work with<span class="faq__icon" aria-hidden="true"></span></summary>
+          <dl>{audiences.map(a => <div><dt>{a.title}</dt><dd>{a.text}</dd></div>)}</dl>
+        </details>
+        <details id="platforms">
+          <summary>Platforms we work in<span class="faq__icon" aria-hidden="true"></span></summary>
+          <dl>{platforms.map(p => <div><dt>{p.group}</dt><dd>{p.items.join(', ')}</dd></div>)}</dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <HomeQuestions />
+  <CtaBand />
+</Base>

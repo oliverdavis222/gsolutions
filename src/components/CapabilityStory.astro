@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+const chapters = [
+  { id: 'advisory', label: 'Strategy', title: 'Strategy & advisory', text: 'Decide where to invest. We study your market, audit your channels and build a plan around the opportunities that matter to your business.', href: '/services/#consulting', action: 'Explore consulting' },
+  { id: 'marketing', label: 'Marketing', title: 'Digital marketing', text: 'Turn the plan into campaigns. Our search, paid media, content and lifecycle specialists work from the same brief and budget.', href: '/services/#marketing', action: 'Explore marketing' },
+  { id: 'measurement', label: 'Measurement', title: 'Analytics & measurement', text: 'See what drives growth. Connect your campaign data to pipeline and revenue, then use that evidence to decide what to change next.', href: '/services/#analytics', action: 'Explore analytics' },
+];
+---
+<section class="capabilities" id="services" data-tone="light" aria-labelledby="capabilities-title">
+  <div class="story container" data-story>
+    <div class="story__pin">
+      <a class="skip-story" href="#process">Skip to our process</a>
+      <div class="section-bar">
+        <h2 class="editorial-title" id="capabilities-title">Our capabilities<span>.</span></h2>
+        <a class="plain-link" href="/services/">View all services <Icon name="arrow-up-right" /></a>
+      </div>
+      <div class="story__surface">
+        <div class="story__stage">
+          <div class="story__copy">
+            {chapters.map((c, i) => (
+              <article class="story__chapter" id={`capability-${c.id}`} data-chapter>
+                <img class="story__still" src={`/images/studies/${c.id}.webp`} alt="" width="1080" height="810" loading="lazy" />
+                <div class="story__words">
+                  <p class="story__counter" aria-label={`Capability ${i+1} of 3`}>0{i+1} <span>/ 03</span></p>
+                  <h3>{c.title}</h3>
+                  <p class="story__description">{c.text}</p>
+                  <a class="plain-link story__action" href={c.href}>{c.action} <Icon name="arrow-up-right" /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="story__visual" aria-hidden="true">
+            <div class="story__shadow"></div>
+            <img class="story__poster" src="/images/studies/advisory.webp" width="1080" height="810" loading="lazy" alt="" />
+            <canvas class="story__canvas"></canvas>
+          </div>
+        </div>
+        <nav class="story__nav" aria-label="Explore capabilities">
+          {chapters.map(c => <button type="button" data-poster={`/images/studies/${c.id}.webp`} aria-controls={`capability-${c.id}`}><span class="story__rail"></span>{c.label}</button>)}
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>

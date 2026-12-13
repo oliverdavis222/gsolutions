@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 72 62" fill="none">
+  <title>G Solutions folded ribbon</title>
+  <defs>
+    <linearGradient id="titanium" x1="4" y1="38" x2="48" y2="2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22262b"/><stop offset=".24" stop-color="#555b62"/>
+      <stop offset=".43" stop-color="#252a30"/><stop offset=".72" stop-color="#464b52"/><stop offset="1" stop-color="#1c2025"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="28" y1="30" x2="57" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#191d22"/><stop offset=".6" stop-color="#777d83"/><stop offset="1" stop-color="#363b41"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#titanium)" d="M63 1C50 9 34 6 19 12 6 17 1 26 1 35c0 10 7 17 18 17 16 0 32-7 39-18 4-8 1-14-9-14-9 0-16 3-20 10l22-1c-5 9-17 15-30 16-8 1-13-3-12-10 1-8 8-14 19-18 12-4 24-5 30-10z"/>
+  <path fill="url(#fold)" d="M29 30c4-7 11-10 20-10 7.7 0 11.3 3.6 10.6 8.3-3.4-4.6-14.3-4.3-30.6 1.7Z"/>
+  <g stroke="#afb4b9" stroke-linecap="round" stroke-width=".32" opacity=".78">
+    <path d="M4.5 26.4C13.7 9.5 37.4 12.6 57.7 5.1"/>
+    <path d="M4.4 40.1c2.7 7.5 9.4 10 17.4 9.4 12.7-1.1 24.8-7.3 32.8-15.8"/>
+    <path d="M5.1 39.9c3.1 6.7 9.2 9.2 17 8.5 10.6-1 21.5-5.7 29.4-13.1"/>
+    <path d="M32.1 27.8c6.5-4.4 16.8-6.5 23.4-3.7"/>
+  </g>
+</svg>

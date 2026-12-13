@@ -1,0 +1,20 @@
+---
+import { serviceGroups } from '../data/services.mjs';
+---
+<nav class="service-directory" id="service-directory" data-tone="light" aria-label="Service directory">
+  <div class="container">
+    <details data-directory>
+      <summary>
+        <span class="directory-name">Service directory</span>
+        <span class="directory-location" data-location></span>
+        <span class="directory-toggle"><span>Browse services</span><i aria-hidden="true"></i></span>
+      </summary>
+      <div class="directory-options">
+        {serviceGroups.map(g => <div>
+          <h2><a href={`#${g.id}`}>{g.title}</a></h2>
+          <ul role="list">{g.services.map(s => <li><a href={`#${s.slug}`}>{s.name}</a></li>)}</ul>
+        </div>)}
+      </div>
+    </details>
+  </div>
+</nav>

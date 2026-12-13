@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { site, addressLines } from '../site.config.mjs';
+import { serviceGroups } from '../data/services.mjs';
+
+const year = new Date().getFullYear();
+const social = Object.entries(site.social).filter(([, url]) => url);
+const socialLabels: Record<string, string> = { linkedin: 'LinkedIn', instagram: 'Instagram', x: 'X' };
+---
+<footer class="site-footer tone-dark" data-tone="dark">
+  <div class="container footer-top">
+    <div class="footer-office">
+      <h2>Enquiries</h2>
+      <a class="footer-email" href={`mailto:${site.email}`}>{site.email} <Icon name="arrow-up-right" /></a>
+      <address>{addressLines().map((l, i) => (<>{i > 0 && <br />}{l}</>))}</address>
+      {social.map(([k, url]) => <a href={url} rel="noopener" target="_blank">{socialLabels[k] ?? k}</a>)}
+    </div>
+    <nav class="footer-cols" aria-label="Footer">
+      <div class="footer-col">
+        <h2>Firm</h2>
+        <ul role="list">
+          <li><a href="/company/">Company</a></li>
+          <li><a href="/approach/">Approach</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Services</h2>
+        <ul role="list">
+          {serviceGroups.map(g => <li><a href={`/services/#${g.id}`}>{g.label}</a></li>)}
+          <li><a href="/services/#service-directory">Service directory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Resources</h2>
+        <ul role="list">
+          <li><a href="/approach/strategy-brief/">Sample strategy brief</a></li>
+          <li><a href="/approach/#engagements">Engagement models</a></li>
+          <li><a href="/company/#company-information">Company information</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="container footer-wordmark" aria-hidden="true">
+    <img src="/g-mark.svg" width="72" height="62" alt="" loading="lazy" />
+    <span>{site.name}</span>
+  </div>
+  <div class="footer-legal">
+    <div class="container">
+      <p>© {year} {site.legal.entityName}. All rights reserved.</p>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy policy</a><a href="/legal/">Legal notice</a></nav>
+    </div>
+  </div>
+</footer>

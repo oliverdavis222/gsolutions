@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { faqs } from '../data/content.mjs';
+import { site } from '../site.config.mjs';
+const groups = ['Getting started', 'Day-to-day work', 'Company'];
+---
+<section class="section questions tone-white" id="faq" data-tone="light" aria-labelledby="faq-title" data-questions>
+  <div class="container method__inner">
+    <div class="method__intro">
+      <h2 class="editorial-title" id="faq-title">Common questions<span>.</span></h2>
+      <p>Have a question about your project?</p>
+      <a class="plain-link" href={`mailto:${site.email}`}>{site.email} <Icon name="arrow-up-right" /></a>
+    </div>
+    <div class="question-library">
+      <div class="question-topics" role="group" aria-label="Question topics" hidden>
+        {groups.map((g,i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`question-topic-${i}`}>{g}</button>)}
+      </div>
+      {groups.map((g, i) => <div class="question-group" id={`question-topic-${i}`}>
+        <h3>{g}</h3>
+        <div class="faq">
+          {faqs.filter(f => f.topic === g).map(f => <details><summary>{f.q}<span class="faq__icon" aria-hidden="true"></span></summary><p class="faq__a">{f.a}</p></details>)}
+        </div>
+      </div>)}
+    </div>
+  </div>
+</section>

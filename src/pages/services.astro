@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceDirectory from '../components/ServiceDirectory.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { serviceGroups } from '../data/services.mjs';
+
+let counter = 0;
+---
+<Base
+  title="Services"
+  description="Marketing consulting and digital marketing services: strategy, audits, go-to-market, measurement, SEO, paid media, social, content, email automation, CRO and analytics."
+>
+  <PageHero
+    eyebrow="Services"
+    art="advisory"
+    title="Strategy, execution &amp; <em>measurement.</em>"
+    lead="Get an independent assessment, bring in channel specialists or work with one team to plan and run your marketing."
+  >
+    <a class="btn" href="#service-directory">Browse services <span class="btn__icon"><Icon name="arrow" /></span></a>
+    <a class="plain-service-link" href="/contact/">Discuss your needs <span class="btn__icon"><Icon name="arrow" /></span></a>
+  </PageHero>
+
+  <ServiceDirectory />
+
+  {serviceGroups.map((g, gi) => (
+    <section class={gi % 2 === 1 ? 'tone-white' : ''} data-tone="light" aria-labelledby={`${g.id}-title`}>
+      <div class="group-band" id={g.id}>
+        <div class="container group-band__inner">
+          <div class="group-band__title">
+            <p class="eyebrow" data-reveal><span class="eyebrow__n">{String(gi + 1).padStart(2, '0')}</span><span class="eyebrow__rule"></span>{g.label}</p>
+            <h2 class="h2 mt-s" id={`${g.id}-title`} data-reveal>{g.title}</h2>
+          </div>
+          <p class="lead group-band__intro" data-reveal style="--d:120">{g.intro}</p>
+        </div>
+      </div>
+
+      <div class="container">
+        {g.services.map((s) => {
+          counter += 1;
+          return (
+            <article class="svc-detail" id={s.slug} aria-labelledby={`${s.slug}-title`}>
+              <div class="svc-detail__head">
+                <div class="svc-detail__head-inner" data-reveal>
+                  <span class="svc-detail__n">{String(counter).padStart(2, '0')} / {g.label}</span>
+                  <h3 class="h3-serif" id={`${s.slug}-title`}>{s.name}</h3>
+                  <p class="muted">{s.short}</p>
+                  <a class="link-arrow" href={`/contact/?service=${s.slug}`} style="justify-self:start">Ask about this service <Icon name="arrow" /></a>
+                </div>
+              </div>
+              <div class="svc-detail__body">
+                <p class="svc-detail__summary" data-reveal>{s.summary}</p>
+                <div class="svc-lists">
+                  <div class="svc-list" data-reveal>
+                    <h4>What we do</h4>
+                    <ul role="list">{s.whatWeDo.map((x) => <li>{x}</li>)}</ul>
+                  </div>
+                  <div class="svc-list svc-list--check" data-reveal style="--d:100">
+                    <h4>What you receive</h4>
+                    <ul role="list">{s.deliverables.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+                  </div>
+                  <div class="svc-list svc-lists__full" data-reveal>
+                    <h4>How success is measured</h4>
+                    <div class="measures">{s.measures.map((m) => <span>{m}</span>)}</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div style="height:clamp(48px,6vw,96px)"></div>
+    </section>
+  ))}
+
+  <section class="section tone-dark grain" data-tone="dark">
+    <div class="container split">
+      <div class="split__side">
+        <p class="eyebrow" data-reveal><span class="eyebrow__rule"></span>Not sure where to start?</p>
+        <h2 class="h2 mt-s" data-reveal>Begin with an <em>audit</em> or a strategy engagement.</h2>
+      </div>
+      <div class="split__main">
+        <p class="lead" data-reveal style="max-width:none">A focused consulting engagement gives you an independent view of where your marketing stands, what to fix first, and what it should achieve next. It produces a plan you own, whether or not we run it for you.</p>
+        <div class="btn-row mt-m" data-reveal>
+          <a class="btn btn--accent" href="/contact/?service=marketing-audits">Request an audit <span class="btn__icon"><Icon name="arrow" /></span></a>
+          <a class="btn btn--ghost" href="/approach/">How engagements work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

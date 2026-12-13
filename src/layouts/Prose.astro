@@ -1,0 +1,30 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+interface Props {
+  title: string;
+  heading: string;
+  eyebrow: string;
+  lead?: string;
+  description?: string;
+  toc: { id: string; label: string }[];
+}
+const { title, heading, eyebrow, lead, description, toc } = Astro.props;
+---
+<Base title={title} description={description}>
+  <PageHero eyebrow={eyebrow} title={heading} lead={lead} />
+  <section class="section tone-white" data-tone="light" style="padding-top:clamp(56px,7vw,96px)">
+    <div class="container prose-layout">
+      <aside class="prose-layout__toc">
+        <nav aria-label="On this page">
+          <span class="eyebrow" style="margin-bottom:8px">On this page</span>
+          {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+        </nav>
+      </aside>
+      <div class="prose-layout__body">
+        <div class="prose"><slot /></div>
+      </div>
+    </div>
+  </section>
+</Base>

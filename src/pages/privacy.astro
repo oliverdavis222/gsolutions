@@ -1,0 +1,65 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { site, addressLines } from '../site.config.mjs';
+
+const updated = 'December 10, 2026';
+const { legal } = site;
+const toc = [
+  { id: 'who', label: 'Who we are' },
+  { id: 'collect', label: 'Information we collect' },
+  { id: 'use', label: 'How we use it' },
+  { id: 'share', label: 'Sharing' },
+  { id: 'cookies', label: 'Cookies and analytics' },
+  { id: 'retention', label: 'Retention and security' },
+  { id: 'rights', label: 'Your rights' },
+  { id: 'california', label: 'California residents' },
+  { id: 'changes', label: 'Changes and contact' },
+];
+---
+<Prose
+  title="Privacy Policy"
+  eyebrow="Legal"
+  heading="Privacy <em>policy</em>"
+  lead={`How ${site.name} collects, uses and protects personal information. Last updated ${updated}.`}
+  description={`Privacy policy for ${site.name}.`}
+  toc={toc}
+>
+  <h2 id="who">Who we are</h2>
+  <p>This website is operated by {legal.entityName} (“{site.name}”, “we”, “us”), a digital marketing and consulting company with offices at {addressLines().join(', ')}. You can contact us about privacy at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2 id="collect">Information we collect</h2>
+  <p>We collect only what we need to respond to you and operate this website:</p>
+  <ul>
+    <li><strong>Information you give us.</strong> When you use our contact form or email us, we receive the details you provide, such as your name, work email, company, job title, website, the services you are interested in, budget and timeline ranges, and your message.</li>
+    <li><strong>Technical information.</strong> Like most websites, our hosting provider automatically processes basic technical data, such as IP address, browser type and the pages requested, to deliver the site securely and prevent abuse.</li>
+  </ul>
+  <p>We do not knowingly collect information from children under 16, and this website is not directed at them.</p>
+
+  <h2 id="use">How we use information</h2>
+  <ul>
+    <li>To respond to your enquiry and discuss a potential engagement.</li>
+    <li>To prepare proposals and, if we work together, to manage our business relationship.</li>
+    <li>To operate, secure and improve this website.</li>
+    <li>To comply with legal obligations.</li>
+  </ul>
+  <p>We do not sell your personal information, and we do not share it for cross-context behavioral advertising.</p>
+
+  <h2 id="share">Sharing</h2>
+  <p>We share personal information only with service providers that help us run our business, such as website hosting, email and form-processing services. They act on our instructions and may use the information only to provide their services to us. We may also disclose information if required by law, or to protect our rights, or in connection with a business transfer such as a merger or acquisition.</p>
+
+  <h2 id="cookies">Cookies and analytics</h2>
+  <p>This website does not use advertising or tracking cookies, and it loads its fonts from our own servers rather than from third parties. If we introduce analytics or other cookies in the future, we will update this policy and, where required, ask for your consent first.</p>
+
+  <h2 id="retention">Retention and security</h2>
+  <p>We keep enquiry information for as long as needed to respond and follow up, and for any longer period required for legitimate business or legal purposes. We use reasonable administrative, technical and physical safeguards to protect personal information. No method of transmission or storage is completely secure, but we work to protect your information and limit access to those who need it.</p>
+
+  <h2 id="rights">Your rights</h2>
+  <p>Depending on where you live, you may have the right to access, correct or delete personal information we hold about you, to object to or restrict certain processing, and to receive a copy of your information. To make a request, email <a href={`mailto:${site.email}`}>{site.email}</a>. We will respond within the time required by applicable law and may need to verify your identity first.</p>
+
+  <h2 id="california">California residents</h2>
+  <p>If you are a California resident, the California Consumer Privacy Act, as amended by the California Privacy Rights Act (CCPA/CPRA), may give you additional rights: to know what personal information we collect and how we use and disclose it; to request deletion or correction; to opt out of the sale or sharing of personal information; and not to be discriminated against for exercising these rights.</p>
+  <p>The categories of personal information we collect through this website are identifiers (such as name and email address) and professional information (such as company and job title), used for the purposes described above. We do not sell or share personal information. You may submit a request yourself or through an authorized agent by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2 id="changes">Changes and contact</h2>
+  <p>We may update this policy from time to time. The “last updated” date at the top shows when it last changed. If you have questions about this policy or how we handle your information, contact us at <a href={`mailto:${site.email}`}>{site.email}</a>, or write to us at {addressLines().join(', ')}.</p>
+</Prose>

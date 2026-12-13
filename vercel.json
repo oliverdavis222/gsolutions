@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "gsolutionsinc.com" }],
+      "destination": "https://www.gsolutionsinc.com/:path",
+      "permanent": true
+    }
+  ]
+}

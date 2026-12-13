@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: 'fold' | 'refraction' | 'aperture' | 'current' | 'phase';
+  sizes: string;
+  priority?: boolean;
+}
+const { name, sizes, priority = false } = Astro.props;
+const path = name === 'fold' ? '/images/fold' : `/images/glass/${name}`;
+---
+<picture>
+  <img
+    src={`${path}.webp`}
+    srcset={`${path}-720.webp 720w, ${path}.webp 1440w`}
+    sizes={sizes}
+    width="1440"
+    height="960"
+    alt=""
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>

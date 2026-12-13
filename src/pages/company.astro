@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, addressLines } from '../site.config.mjs';
+
+const { legal } = site;
+const domain = new URL(site.url).hostname.replace(/^www\./, '');
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLines().join(', '))}`;
+
+const beliefs = [
+  { title: 'Your team approves the plan', text: 'You agree on the objective, audience, budget and measures before the team launches a campaign.' },
+  { title: 'Your lead answers for the work', text: 'One person coordinates the specialists, brings decisions to you and explains changes in performance.' },
+  { title: 'You can trace the numbers', text: 'We link reporting to the source data and explain where attribution is uncertain. Each review ends with a decision or a question to test.' },
+  { title: 'Your company owns the assets', text: 'Accounts, data, creative and documentation belong to you. Your team retains access throughout the engagement.' },
+  { title: 'Your work stays confidential', text: 'We keep plans and results private and ask for written permission before using your name publicly.' },
+];
+
+const practices = [
+  { slug: 'marketing-strategy', title: 'Strategy & advisory', text: 'Investment priorities, market positioning and advice for marketing leadership.' },
+  { slug: 'paid-media', title: 'Performance media', text: 'Planning and buying across search, social, video and programmatic media.' },
+  { slug: 'seo', title: 'Search & content', text: 'Technical SEO, search visibility and editorial planning.' },
+  { slug: 'content-creative', title: 'Creative & social', text: 'Campaign concepts, design, production and day-to-day social management.' },
+  { slug: 'email-automation', title: 'Email, CRM & automation', text: 'Lifecycle programs, email operations and marketing automation.' },
+  { slug: 'analytics', title: 'Analytics & measurement', text: 'Tracking, attribution and reporting for channel teams and leadership.' },
+];
+
+type Row = [string, string | undefined, string?];
+const companyRows: Row[] = [
+  ['Legal name', legal.entityName],
+  ['Trading name', site.name],
+  ['Entity type', legal.entityType],
+  ['Jurisdiction of registration', legal.jurisdiction],
+  [legal.registrationLabel, legal.registrationNumber],
+  [legal.taxLabel, legal.taxNumber],
+  ['Office address', addressLines().join(', '), mapsUrl],
+  ['Email', site.email, `mailto:${site.email}`],
+  ['Website', domain, site.url],
+];
+const rows = companyRows.filter(([, v]) => v);
+---
+<Base
+  title="Company"
+  description={`About ${site.name}: a digital marketing and consulting company. Our principles, how our team is organized, and our registered company information.`}
+>
+  <PageHero
+    eyebrow="Company"
+    art="measurement"
+    title="One accountable <em>team.</em>"
+    lead="When several teams share a marketing budget, someone has to own the whole plan. Your engagement lead brings our strategists, channel specialists and analysts to the same table."
+  >
+    <a class="btn" href="/contact/">Get in touch <span class="btn__icon"><Icon name="arrow" /></span></a>
+    <a class="btn btn--ghost" href="#company-information">Company information</a>
+  </PageHero>
+
+  {site.facts.length > 0 && (
+    <section class="section--tight" data-tone="light" style="padding-top:0">
+      <div class="container facts">
+        {site.facts.map((f) => (
+          <div class="fact" data-reveal><div class="fact__v">{f.value}</div><div class="fact__l">{f.label}</div></div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section tone-white" data-tone="light">
+    <div class="container split">
+      <div class="split__side">
+        <div class="split__sticky">
+          <p class="eyebrow" data-reveal><span class="eyebrow__rule"></span>Working relationship</p>
+          <h2 class="h2" data-reveal>Who owns the <em>decisions.</em></h2>
+        </div>
+      </div>
+      <div class="split__main rows">
+        {beliefs.map((b, i) => (
+          <div class="aud-row" data-reveal>
+            <span class="aud-row__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-dark grain" data-tone="dark">
+    <div class="container">
+      <SectionHead
+        label="Our practices"
+        title="The teams behind <em>the work.</em>"
+        lead="Your lead brings in specialists according to the scope. Explore the services each practice delivers."
+      />
+      <div class="practice">
+        {practices.map((p, i) => (
+          <div class="practice__item" data-reveal style={`--d:${(i % 3) * 90}`}>
+            <h3 class="h3"><a href={`/services/#${p.slug}`}>{p.title} <Icon name="arrow" /></a></h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-tone="light" id="company-information">
+    <div class="container split">
+      <div class="split__side">
+        <div class="split__sticky">
+          <p class="eyebrow" data-reveal><span class="eyebrow__rule"></span>Company information</p>
+          <h2 class="h2" data-reveal>Company <em>details.</em></h2>
+          <p class="lead" data-reveal>For supplier onboarding, contact us to request registration documents.</p>
+        </div>
+      </div>
+      <div class="split__main">
+        <table class="info-table" data-reveal>
+          <caption class="sr-only">Registered company information</caption>
+          <tbody>
+            {rows.map(([k, v, href]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>{href ? <a class="text-link" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener' : undefined}>{v}</a> : v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

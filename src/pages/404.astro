@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found" noindex>
+  <PageHero eyebrow="Error 404" art="advisory" title="Page <em>not found.</em>" lead="This page may have moved. You can return to the homepage or get in touch.">
+    <a class="btn" href="/">Back to home <Icon name="arrow" /></a>
+    <a class="btn btn--ghost" href="/contact/">Contact us</a>
+  </PageHero>
+</Base>

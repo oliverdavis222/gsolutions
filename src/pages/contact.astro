@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site, addressLines } from '../site.config.mjs';
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLines().join(', '))}`;
+---
+<Base title="Contact" description={`Contact ${site.name} about a marketing or consulting engagement. We reply within ${site.responseTime}.`}>
+  <section class="contact-page" data-tone="light" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="contact-heading">
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Contact</p>
+        <h1 class="h1" id="contact-title">Project <em>enquiries.</em></h1>
+        <p class="lead">What does your team need to achieve? Tell us a little about the work. We’ll reply within {site.responseTime}.</p>
+      </div>
+      <div class="contact-grid__form">
+        <ContactForm />
+      </div>
+      <div class="contact-info">
+        <dl class="contact-details">
+          <div><dt>Direct email</dt><dd><a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Office</dt><dd><address>{addressLines().map((l, i) => (<>{i > 0 && <br />}{l}</>))}</address>
+            <a class="plain-service-link contact-map" href={mapsUrl} target="_blank" rel="noopener">View on map <Icon name="arrow-up-right" /></a>
+          </dd></div>
+        </dl>
+        <h2 class="h4">After your enquiry</h2>
+        <p>We’ll arrange a call to discuss your priorities, timing and budget. If the project is a fit, you’ll receive a written proposal with the scope, team and fees.</p>
+      </div>
+    </div>
+  </section>
+</Base>

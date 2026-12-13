@@ -1,0 +1,43 @@
+---
+interface Props {
+  name: 'arrow' | 'arrow-up-right' | 'check' | 'key' | 'person' | 'chart' | 'compass' | 'shield' | 'target' | 'mail' | 'pin' | 'clock';
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+{name === 'arrow' && (
+  <svg class={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>
+)}
+{name === 'arrow-up-right' && (
+  <svg class={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+)}
+{name === 'check' && (
+  <svg class={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" /></svg>
+)}
+{name === 'key' && (
+  <svg class={className} viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="22" r="7.5" /><circle cx="14" cy="22" r="2.5" /><path d="M21.5 22H38M32 22v6M37 22v4.5" /></svg>
+)}
+{name === 'person' && (
+  <svg class={className} viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="15" r="6.5" /><path d="M9 38c1.6-7.6 6.8-12 13-12s11.4 4.4 13 12" /><circle cx="35" cy="10" r="2.5" fill="currentColor" stroke="none" /></svg>
+)}
+{name === 'chart' && (
+  <svg class={className} viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7v30h31" /><path d="m12 30 7-8 6 4 11-13" /><circle cx="36" cy="13" r="2.5" fill="currentColor" stroke="none" /></svg>
+)}
+{name === 'compass' && (
+  <svg class={className} viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="15" /><path d="m28.5 15.5-4 9-9 4 4-9z" /><circle cx="22" cy="22" r="1.5" fill="currentColor" stroke="none" /></svg>
+)}
+{name === 'shield' && (
+  <svg class={className} viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6.5 34.5 11v9.5c0 8.2-5.3 13.7-12.5 17-7.2-3.3-12.5-8.8-12.5-17V11z" /><path d="m16.5 22 4 4 7.5-8" /></svg>
+)}
+{name === 'target' && (
+  <svg class={className} viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="15" /><circle cx="22" cy="22" r="9" /><circle cx="22" cy="22" r="3" fill="currentColor" stroke="none" /><path d="M22 3v5M22 36v5M3 22h5M36 22h5" /></svg>
+)}
+{name === 'mail' && (
+  <svg class={className} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" /><path d="m3 6 7 5 7-5" /></svg>
+)}
+{name === 'pin' && (
+  <svg class={className} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" /><circle cx="10" cy="8" r="2.2" /></svg>
+)}
+{name === 'clock' && (
+  <svg class={className} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5" /><path d="M10 6v4.5l3 1.8" /></svg>
+)}

@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EngagementCards from '../components/EngagementCards.astro';
+import { process } from '../data/content.mjs';
+import { site } from '../site.config.mjs';
+
+const phaseSteps: Record<string, string[]> = {
+  '01': [
+    'Kickoff and stakeholder interviews',
+    'Access to your accounts, analytics and CRM',
+    'Audit of channels, tracking and website',
+    'Audience, competitor and market research',
+    'Review of goals, constraints, brand standards and approvals',
+  ],
+  '02': [
+    'Objectives and KPIs agreed with leadership',
+    'Channel mix and budget allocation',
+    'Audience segments and messaging',
+    'Measurement framework and reporting design',
+    '90-day plan with owners and milestones',
+  ],
+  '03': [
+    'Tracking and conversion setup, validated end to end',
+    'Campaign and account architecture',
+    'Creative, copy and content production',
+    'Landing pages and on-site improvements',
+    'Quality assurance, then your approvals',
+  ],
+  '04': [
+    'Phased go-live, channel by channel',
+    'Daily monitoring through the first weeks',
+    'Budget pacing and spend guardrails',
+    'Early read-outs and fast adjustments',
+  ],
+  '05': [
+    'A structured testing roadmap',
+    'Budget shifted toward what performs',
+    'Monthly reports with written recommendations',
+    'Quarterly business reviews with leadership',
+    'Expansion into new channels, audiences and markets',
+  ],
+};
+
+const governance = [
+  { icon: 'compass', title: 'A steady cadence', text: 'Weekly working sessions, monthly performance reviews, and quarterly business reviews with your leadership team.' },
+  { icon: 'person', title: 'Direct communication', text: `A named lead, a shared Slack or Microsoft Teams channel, and replies within ${site.responseTime}.` },
+  { icon: 'key', title: 'Ownership and access', text: 'Accounts and assets stay in your name. Access is granted per person, documented, and removed when an engagement ends.' },
+  { icon: 'target', title: 'Quality and approvals', text: 'Every asset passes internal QA and then your approval workflow before going live. Brand and legal review are built into the timeline.' },
+  { icon: 'chart', title: 'Reporting you can audit', text: 'One live dashboard, written monthly commentary, and a log of decisions and next steps, so nothing depends on memory.' },
+  { icon: 'shield', title: 'Confidentiality', text: 'NDAs as standard, least-privilege access to your systems, and no public reference to your business without written permission.' },
+];
+---
+<Base
+  title="Approach"
+  description="How we work: a five-phase process from discovery to optimization, clear governance, transparent reporting and flexible engagement models."
+>
+  <PageHero
+    eyebrow="Approach"
+    art="marketing"
+    title="A clear plan for <em>delivery.</em>"
+    lead="Follow the work from the first audit to the monthly review. Each phase has an owner, a decision to make and a deliverable you can use."
+  >
+    <a class="btn" href="/contact/">Start with a conversation <span class="btn__icon"><Icon name="arrow" /></span></a>
+    <a class="plain-service-link" href="/approach/strategy-brief/">Read a sample brief <Icon name="arrow" /></a>
+  </PageHero>
+
+  <section id="phases" class="section tone-white" data-tone="light" style="padding-top:clamp(56px,7vw,96px)">
+    <div class="container">
+      <SectionHead
+        n="01"
+        label="The five phases"
+        title="What happens at <em>each phase.</em>"
+        lead="Consulting engagements center on phases one and two and end with recommendations and a roadmap. Managed engagements continue through all five."
+      />
+      {process.map((p) => (
+        <div class="phase" id={`phase-${p.n}`} data-reveal>
+          <div class="phase__n">{p.n}</div>
+          <div class="phase__main">
+            <span class="step__when">{p.when}</span>
+            <h3 class="h3-serif">{p.title}</h3>
+            <p>{p.text}</p>
+            <ul class="phase__steps" role="list">
+              {phaseSteps[p.n].map((x) => <li>{x}</li>)}
+            </ul>
+          </div>
+          <div class="phase__out">
+            <b>You receive</b>
+            <span class="h4">{p.receive}</span>
+          </div>
+        </div>
+      ))}
+      <p class="tiny muted mt-m">Timelines are indicative. The exact plan depends on scope, the number of channels and markets, and your approval process.</p>
+    </div>
+  </section>
+
+  <section class="section tone-dark grain" data-tone="dark">
+    <div class="container">
+      <SectionHead
+        n="02"
+        label="Governance"
+        title="How we run the work, <em>week to week.</em>"
+        lead="Clear routines and clear ownership. These are the standards behind every engagement."
+      />
+      <div class="cells">
+        {governance.map((c, i) => (
+          <div class="cell" data-reveal style={`--d:${(i % 3) * 90}`}>
+            <Icon name={c.icon as any} class="cell__icon" />
+            <h3 class="h3">{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="engagements" class="section tone-paper-2" data-tone="light">
+    <div class="container">
+      <SectionHead
+        n="03"
+        label="Engagement models"
+        title="Three ways to work <em>together.</em>"
+        lead="Every engagement is scoped in writing, with fees agreed before work begins. Advertising spend is always paid directly from accounts you own."
+      />
+      <EngagementCards />
+    </div>
+  </section>
+
+  <section class="section" data-tone="light">
+    <div class="container split">
+      <div class="split__side">
+        <p class="eyebrow" data-reveal><span class="eyebrow__n">04</span><span class="eyebrow__rule"></span>The first conversation</p>
+        <h2 class="h2 mt-s" data-reveal>What to expect when you <em>reach out.</em></h2>
+      </div>
+      <div class="split__main">
+        <ol class="next-steps" role="list" data-reveal>
+          <li><div><h3 class="h4">We reply within {site.responseTime}</h3><p>A real reply from the team, to arrange a time that suits you.</p></div></li>
+          <li><div><h3 class="h4">An introductory call</h3><p>We ask about your goals, your current marketing, your constraints and your timeline. You get a candid view of whether and how we can help, and if we are not the right fit, we will tell you.</p></div></li>
+          <li><div><h3 class="h4">A short discovery</h3><p>If there is a fit, we review the relevant accounts and data (under NDA if you prefer) so the proposal rests on facts, not assumptions.</p></div></li>
+          <li><div><h3 class="h4">A written proposal</h3><p>Scope, approach, team, timeline and fees, in writing. Nothing starts until you have agreed to it.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

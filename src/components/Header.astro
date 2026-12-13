@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { homeSections } from '../data/navigation.mjs';
+import { site, addressLines } from '../site.config.mjs';
+interface Props { tone?: 'dark' | 'light'; }
+const { tone = 'light' } = Astro.props;
+const links = [
+  { href: '/services/', label: 'Services' },
+  { href: '/approach/', label: 'Approach' },
+  { href: '/company/', label: 'Company' },
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => path === href ? 'page' : path.startsWith(href) ? 'location' : undefined;
+---
+<header class="site-header" data-tone={tone} id="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      {links.map((l) => (
+        <a class="nav__link" href={l.href} aria-current={current(l.href)}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--sm btn--header" href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact <Icon name="arrow-up-right" /></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" id="menu-toggle">
+        <span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="mobile-menu__links" aria-label="Mobile">
+    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+    {[...links, { href: '/contact/', label: 'Contact' }].map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+  </nav>
+  {path === '/' && <nav class="mobile-sections" aria-label="Homepage sections in menu">
+    <p>On this page</p>
+    <div>{homeSections.map(s => <a href={s.href}>{s.label}</a>)}</div>
+  </nav>}
+  <div class="mobile-menu__foot">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <address>{addressLines().join(', ')}</address>
+  </div>
+</div>
